@@ -1,0 +1,147 @@
+/* ── Fonts ───────────────────────────────────────────────────────────────────
+   Noto Sans Devanagari: place WOFF2 files in static/fonts/ then uncomment.
+   Download: https://fonts.google.com/noto/specimen/Noto+Sans+Devanagari
+
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("/fonts/NotoSansDevanagari-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("/fonts/NotoSansDevanagari-SemiBold.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+*/
+
+/* ── Tokens — light ──────────────────────────────────────────────────────── */
+:root {
+  --font-latin: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-deva: "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari",
+    "Devanagari Sangam MN", sans-serif;
+
+  --bg:        #ffffff;
+  --bg-elev:   #f5f6f8;
+  --bg-hover:  #eaecf0;
+  --fg:        #0f0f10;
+  --fg-muted:  #5c6370;
+  --border:    #e2e5ea;
+  --accent:    #b8593a;
+  --accent-fg: #ffffff;
+  --shadow:    0 8px 32px rgba(15,15,16,0.14), 0 1px 4px rgba(15,15,16,0.08);
+  --radius:    10px;
+  --radius-sm: 6px;
+}
+
+/* ── Dark — system ───────────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #1c1d21;
+    --bg-elev:   #242529;
+    --bg-hover:  #2e3036;
+    --fg:        #f0f1f4;
+    --fg-muted:  #98a0ad;
+    --border:    #33363e;
+    --accent:    #d8754f;
+    --accent-fg: #1c1d21;
+    --shadow:    0 12px 44px rgba(0,0,0,0.6), 0 1px 4px rgba(0,0,0,0.3);
+  }
+}
+
+/* ── Explicit overrides ──────────────────────────────────────────────────── */
+:root[data-theme="dark"] {
+  --bg:        #1c1d21;
+  --bg-elev:   #242529;
+  --bg-hover:  #2e3036;
+  --fg:        #f0f1f4;
+  --fg-muted:  #98a0ad;
+  --border:    #33363e;
+  --accent:    #d8754f;
+  --accent-fg: #1c1d21;
+  --shadow:    0 12px 44px rgba(0,0,0,0.6), 0 1px 4px rgba(0,0,0,0.3);
+}
+:root[data-theme="light"] {
+  --bg:        #ffffff;
+  --bg-elev:   #f5f6f8;
+  --bg-hover:  #eaecf0;
+  --fg:        #0f0f10;
+  --fg-muted:  #5c6370;
+  --border:    #e2e5ea;
+  --accent:    #b8593a;
+  --accent-fg: #ffffff;
+  --shadow:    0 8px 32px rgba(15,15,16,0.14), 0 1px 4px rgba(15,15,16,0.08);
+}
+
+/* ── Reset & base ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: var(--font-latin);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--fg);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* Allow text selection in content areas */
+p, input, textarea { user-select: text; }
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+button {
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  border-radius: var(--radius-sm);
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: background 0.1s;
+  line-height: 1.4;
+}
+button:hover { background: var(--bg-hover); }
+button.primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: transparent;
+  font-weight: 500;
+}
+button.primary:hover { filter: brightness(1.07); }
+button:disabled { opacity: 0.45; cursor: default; pointer-events: none; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── Inputs ──────────────────────────────────────────────────────────────── */
+input[type="text"],
+input[type="search"],
+input[type="password"] {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  background: var(--bg);
+  outline: none;
+  transition: border-color 0.1s;
+  display: block;
+}
+input:focus { border-color: var(--accent); }
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--fg-muted); }
+
+/* ── Utilities ───────────────────────────────────────────────────────────── */
+.deva  { font-family: var(--font-deva); }
+.muted { color: var(--fg-muted); }
